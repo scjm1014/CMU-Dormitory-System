@@ -1,21 +1,16 @@
-<x-portal-layout title="Student housing">
-    <section class="portal-hero">
-        <div class="p-4 p-lg-5">
-            <p class="fw-semibold mb-3">Central Mindanao University</p>
-            <h1 class="display-4 fw-semibold mb-3">Dormitory services</h1>
-            <p class="lead mb-4">Apply for university housing and keep track of your dormitory application, room assignment, and payments.</p>
-            <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-warning fw-semibold" href="{{ auth()->check() ? route('dashboard') : route('register') }}">
-                    {{ auth()->check() ? 'Open my portal' : 'Create an applicant account' }}
-                </a>
-                @guest
-                    <a class="btn btn-outline-light" href="{{ route('login') }}">Sign in to your account</a>
-                @endguest
+@php($destination = auth()->check() ? route('dashboard') : route('login'))
+
+<x-portal-layout title="Opening the portal">
+    <x-slot:guestPage>
+        <main id="main-content" class="portal-loading d-grid align-items-center text-center px-3" data-portal-loading>
+            <div class="mx-auto">
+                <img class="portal-loading-logo img-fluid mb-4" src="{{ asset('images/cmu-logo.png') }}" width="4374" height="1588" alt="Central Mindanao University">
+                <div class="d-flex align-items-center justify-content-center gap-2 mb-3" role="status">
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    <span>Opening the dormitory portal…</span>
+                </div>
+                <a class="btn btn-outline-light btn-sm" href="{{ $destination }}">Continue to {{ auth()->check() ? 'dashboard' : 'sign in' }}</a>
             </div>
-        </div>
-        <figure class="portal-hero-photo m-0">
-            <img src="{{ asset('images/housing-exterior-placeholder.png') }}" alt="Illustrative exterior of a fictional student residence" width="1536" height="1024">
-            <figcaption>Illustrative housing photo</figcaption>
-        </figure>
-    </section>
+        </main>
+    </x-slot:guestPage>
 </x-portal-layout>
