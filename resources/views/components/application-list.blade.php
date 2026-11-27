@@ -8,7 +8,7 @@
                     <th scope="row"><a href="{{ route('applications.show', $application) }}">#{{ $application->id }}</a></th>
                     @if ($manager)<td>{{ $application->applicant->name }}</td>@endif
                     <td>{{ $application->created_at->timezone('Asia/Manila')->format('M j, Y') }}</td>
-                    <td><span class="badge text-bg-light">{{ ucfirst($application->status) }}</span></td>
+                    <td><x-status-badge>{{ ucfirst($application->status) }}</x-status-badge></td>
                 </tr>
             @empty
                 <tr><td colspan="{{ $manager ? 4 : 3 }}">No applications to display.</td></tr>

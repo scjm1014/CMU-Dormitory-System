@@ -7,7 +7,7 @@
         @if ($concern->assignment)
             <p>{{ $concern->assignment->bed->room->dormitory->name }} · Room {{ $concern->assignment->bed->room->number }}</p>
         @endif
-        <p style="white-space: pre-line">{{ $concern->description }}</p>
+        <p class="preserve-line-breaks">{{ $concern->description }}</p>
         @if ($concern->photo_path)<a href="{{ route('concerns.photo', $concern) }}">Download attached photo</a>@endif
     </section>
     <section class="portal-panel p-4 mb-4">
