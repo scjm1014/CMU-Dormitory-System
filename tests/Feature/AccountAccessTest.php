@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -42,6 +44,50 @@ class AccountAccessTest extends TestCase
         $this->post(route('logout'))->assertRedirectToRoute('home');
         $this->assertGuest();
         $this->get(route('profile.edit'))->assertRedirectToRoute('login');
+    }
+
+    public function test_an_active_user_can_reset_their_password_with_a_single_use_link(): void
+    {
+        Notification::fake();
+        $account = User::factory()->create();
+
+        $this->get(route('login'))->assertOk()->assertSee(route('password.request'));
+        $this->get(route('password.request'))->assertOk()->assertSee(route('password.email'));
+
+        $this->post(route('password.email'), ['email' => strtoupper($account->email)])
+            ->assertRedirectToRoute('password.request')
+            ->assertSessionHas('status');
+
+        $notification = Notification::sent($account, ResetPassword::class)->sole();
+        $this->get($notification->toMail($account)->actionUrl)
+            ->assertOk()
+            ->assertSee(route('password.update'));
+
+        $credentials = [
+            'email' => $account->email,
+            'token' => $notification->token,
+            'password' => 'new-fictional-password',
+            'password_confirmation' => 'new-fictional-password',
+        ];
+
+        $this->post(route('password.update'), $credentials)->assertRedirectToRoute('login');
+        $this->assertTrue(Hash::check($credentials['password'], $account->refresh()->password));
+
+        $this->post(route('password.update'), $credentials)->assertSessionHasErrors('email');
+    }
+
+    public function test_reset_requests_show_the_same_response_for_inactive_and_unknown_accounts(): void
+    {
+        Notification::fake();
+        $inactive = User::factory()->create(['is_active' => false]);
+
+        foreach ([$inactive->email, 'unknown@example.test'] as $email) {
+            $this->post(route('password.email'), ['email' => $email])
+                ->assertRedirectToRoute('password.request')
+                ->assertSessionHas('status', 'If an active account matches this email, you will receive a reset link.');
+        }
+
+        Notification::assertNothingSent();
     }
 
     public function test_an_inactive_account_cannot_use_a_new_or_existing_session(): void
