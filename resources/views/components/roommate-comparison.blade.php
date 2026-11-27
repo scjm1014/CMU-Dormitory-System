@@ -12,7 +12,7 @@
                     <td>{{ $criterion['right'] }} <small class="d-block text-secondary">Importance {{ $criterion['right_importance'] }}</small></td>
                     <td>
                         @if ($criterion['conflict'])
-                            <span class="badge text-bg-warning">Important conflict</span>
+                            <x-status-badge variant="warning">Important conflict</x-status-badge>
                         @elseif ($criterion['distance'] === 0 && $criterion['reverse_distance'] === 0)
                             Aligned
                         @else

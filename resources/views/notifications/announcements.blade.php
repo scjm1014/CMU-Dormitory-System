@@ -15,7 +15,7 @@
         <article class="portal-panel p-4 mb-3">
             <h2 class="h5">{{ $announcement->title }}</h2>
             <p class="text-secondary small">{{ $announcement->created_at->timezone('Asia/Manila')->format('M j, Y') }}</p>
-            <p class="mb-0" style="white-space: pre-line">{{ $announcement->body }}</p>
+            <p class="mb-0 preserve-line-breaks">{{ $announcement->body }}</p>
         </article>
     @empty
         <p>No announcements have been published.</p>
