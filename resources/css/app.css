@@ -182,3 +182,16 @@
 
     .student-auth-logo { width: 16rem; }
 }
+
+.portal-loading {
+    background: var(--cmu-green);
+    color: white;
+    font-family: Inter, var(--bs-font-sans-serif);
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.portal-loading-logo {
+    filter: drop-shadow(0 0 1px #fff4cb) drop-shadow(0 0 .5px #fff4cb);
+    width: 14rem;
+}
