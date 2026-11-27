@@ -1,19 +1,25 @@
-<x-portal-layout title="Create an applicant account">
-    <section class="portal-panel auth-panel mx-auto p-4 p-md-5">
-        <h1 class="h2 mb-4">Create an applicant account</h1>
-        <form method="post" action="{{ route('register.store') }}">
-            @csrf
+<x-student-auth-layout title="Create account" heading="Create your account" description="Start your CMU dormitory application with your student details.">
+    <form class="d-grid gap-3" method="post" action="{{ route('register.store') }}">
+        @csrf
+        <div>
             <label class="form-label" for="name">Full name</label>
-            <input id="name" name="name" autocomplete="name" value="{{ old('name') }}" class="form-control mb-3" required>
+            <input id="name" name="name" autocomplete="name" value="{{ old('name') }}" placeholder="Enter your full name" @class(['form-control', 'is-invalid' => $errors->has('name')]) required>
+        </div>
+        <div>
             <label class="form-label" for="email">Email address</label>
-            <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email') }}" class="form-control mb-3" required>
-            <label class="form-label" for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" aria-describedby="password-help" class="form-control" required>
-            <p id="password-help" class="form-text mb-3">Use at least 12 characters.</p>
-            <label class="form-label" for="password_confirmation">Confirm password</label>
-            <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" class="form-control mb-4" required>
-            <button class="btn btn-primary w-100">Create account</button>
-        </form>
-        <p class="mt-4 mb-0">Already registered? <a href="{{ route('login') }}">Sign in</a></p>
-    </section>
-</x-portal-layout>
+            <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email') }}" placeholder="you@cmu.edu.ph" @class(['form-control', 'is-invalid' => $errors->has('email')]) required>
+        </div>
+
+        <x-student-auth-password id="password" label="Password" autocomplete="new-password" minlength="12" aria-describedby="password-help" placeholder="Create a password">
+            <p id="password-help" class="form-text mb-0">Use at least 12 characters.</p>
+        </x-student-auth-password>
+
+        <x-student-auth-password id="password_confirmation" label="Confirm password" autocomplete="new-password" placeholder="Re-enter your password" />
+
+        <button class="btn btn-primary w-100">Create account</button>
+    </form>
+
+    <x-slot:footer>
+        <a href="{{ route('login') }}">Already have an account? Sign in</a>
+    </x-slot:footer>
+</x-student-auth-layout>
