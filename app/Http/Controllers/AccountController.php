@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Password as PasswordBroker;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
@@ -64,6 +67,41 @@ class AccountController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard'));
+    }
+
+    public function sendPasswordResetLink(Request $request): RedirectResponse
+    {
+        $this->normalizeEmail($request);
+        $credentials = $request->validate(['email' => ['required', 'email', 'max:255']]);
+
+        PasswordBroker::sendResetLink([...$credentials, 'is_active' => true]);
+
+        return to_route('password.request')->with('status', 'If an active account matches this email, you will receive a reset link.');
+    }
+
+    public function resetPassword(Request $request): RedirectResponse
+    {
+        $this->normalizeEmail($request);
+        $credentials = $request->validate([
+            'email' => ['required', 'email', 'max:255'],
+            'token' => ['required', 'string'],
+            'password' => ['required', 'confirmed', Password::default()],
+        ]);
+
+        $status = PasswordBroker::reset([...$credentials, 'is_active' => true], function (User $user, string $password): void {
+            $user->forceFill([
+                'password' => $password,
+                'remember_token' => Str::random(60),
+            ])->save();
+
+            event(new PasswordReset($user));
+        });
+
+        if ($status !== PasswordBroker::PASSWORD_RESET) {
+            throw ValidationException::withMessages(['email' => __('passwords.token')]);
+        }
+
+        return to_route('login')->with('status', __($status));
     }
 
     public function logout(Request $request): RedirectResponse
