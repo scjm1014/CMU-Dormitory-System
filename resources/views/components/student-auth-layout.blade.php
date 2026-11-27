@@ -2,7 +2,7 @@
 
 <x-portal-layout :title="$title">
     <x-slot:guestPage>
-        <div class="student-auth">
+        <div {{ $attributes->class('student-auth') }}>
             <aside class="student-auth-brand d-flex flex-column justify-content-between">
                 <img class="student-auth-photo" src="{{ asset('images/cmu-campus-auth.png') }}" alt="">
                 <a class="student-auth-university text-decoration-none" href="{{ route('home') }}">
@@ -16,7 +16,7 @@
                 </div>
             </aside>
 
-            <main id="main-content" class="student-auth-main d-grid">
+            <main id="main-content" class="student-auth-main">
                 <div class="student-auth-page mx-auto w-100">
                     <p class="student-auth-eyebrow text-center fw-bold">Student portal / {{ $title }}</p>
                     <section class="card student-auth-card" aria-labelledby="student-auth-heading">
