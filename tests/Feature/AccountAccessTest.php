@@ -14,6 +14,17 @@ class AccountAccessTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_database_seeding_does_not_provision_an_applicant_login(): void
+    {
+        $this->seed();
+        $this->assertDatabaseCount('users', 0);
+
+        $this->post(route('login.store'), ['email' => 'test@example.com', 'password' => 'password'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
     public function test_registration_creates_only_an_active_applicant(): void
     {
         $this->post(route('register.store'), [
