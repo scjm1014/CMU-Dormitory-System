@@ -22,6 +22,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AccountController::class, 'login'])->middleware('throttle:10,1')->name('login.store');
     Route::view('/register', 'account.register')->name('register');
     Route::post('/register', [AccountController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
+    Route::view('/forgot-password', 'account.forgot-password')->name('password.request');
+    Route::post('/forgot-password', [AccountController::class, 'sendPasswordResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::view('/reset-password/{token}', 'account.reset-password')->name('password.reset');
+    Route::post('/reset-password', [AccountController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {
