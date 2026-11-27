@@ -21,8 +21,8 @@ The Web-Based Dormitory Management System with Rule-Based Room Allocation and Re
 | `routes/web.php` | Named web routes and access middleware |
 | `resources/views/` | Blade views grouped by module and shared components in components/ |
 | `resources/css/` and `resources/js/` | Bootstrap-based portal styles, PDF styles, and the application form builder |
-| `database/seeders/` | The provisional application form, six CMU dormitory records, and the local demo applicant |
-| `docs/` | Capstone proposal and development notes |
+| `database/seeders/` | The provisional application form and six CMU dormitory records |
+
 
 ## Tech stack and local setup
 
@@ -46,10 +46,8 @@ Use PHP 8.3 with Composer, Node.js 22.12 or later, and npm. The application uses
 
 4. Open http://localhost:8000. For approval-triggered matching and configured email notifications, run `php artisan queue:work` in a second terminal.
 
-### Local demo access
+### Local account setup
 
-| Role | Email | Password | Seed source |
-| --- | --- | --- | --- |
-| Applicant | `test@example.com` | `password` | `DatabaseSeeder.php` and `UserFactory.php` |
+Students must create an account through the registration page before signing in.
 
 `CmuDormitorySeeder.php` creates the six hall records. To try manager workflows, run `php artisan dormitory:create-manager` and enter your own credentials at the prompts. Add rooms and beds through the manager portal before testing assignments.
