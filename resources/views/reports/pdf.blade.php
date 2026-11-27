@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ $title }}</title>
-    <style>{!! file_get_contents(resource_path('css/report-pdf.css')) !!}</style>
+    <style>
+        body { color: #17251b; font-family: DejaVu Sans, sans-serif; font-size: 10pt; }
+        h1 { color: #014900; margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #014900; color: #fff; }
+        th, td { border: 1px solid #c9d2c5; padding: 6px; text-align: left; word-wrap: break-word; }
+        tr:nth-child(even) td { background: #f3f7f2; }
+    </style>
 </head>
 <body>
     <p>Central Mindanao University · Dormitory Services</p>

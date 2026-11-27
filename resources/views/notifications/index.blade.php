@@ -5,7 +5,7 @@
             <form method="post" action="{{ route('notifications.open', $notification->id) }}" class="d-flex align-items-center gap-2 border-top py-2">
                 @csrf
                 <button class="btn btn-link text-start ps-0">{{ $notification->data['subject'] }}</button>
-                @if (!$notification->read_at)<x-status-badge variant="warning">Unread</x-status-badge>@endif
+                @if (!$notification->read_at)<span class="badge text-bg-warning">Unread</span>@endif
                 <time class="text-secondary ms-auto small">{{ $notification->created_at->timezone('Asia/Manila')->format('M j, Y') }}</time>
             </form>
         @empty

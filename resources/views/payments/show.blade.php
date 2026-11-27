@@ -49,7 +49,7 @@
                 @forelse ($methods as $method)
                     <details class="border-bottom py-2">
                         <summary>{{ \App\Models\PaymentMethod::LABELS[$method->code] }}</summary>
-                        <p class="mt-2 preserve-line-breaks">{{ $method->instructions }}</p>
+                        <p class="mt-2" style="white-space: pre-line">{{ $method->instructions }}</p>
                         @if ($method->qr_path)
                             <img src="{{ route('bills.methods.image', [$bill, $method]) }}" width="180" alt="{{ \App\Models\PaymentMethod::LABELS[$method->code] }} payment QR">
                         @endif

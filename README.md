@@ -1,55 +1,58 @@
-# CMU Dormitory Management System
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-The Web-Based Dormitory Management System with Rule-Based Room Allocation and Reporting centralizes housing operations at Central Mindanao University. It covers Cattleya Residence Hall, Gardenia Residence Hall, Lawaan Student Village, Mahogany Residence Hall, Rose Residence Hall, and Sunrise Residence Hall.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## Project objectives
+## About Laravel
 
-- Let students apply online and let dormitory managers publish application forms, review submissions, and track decisions.
-- Use the five criteria from [Fidan and Erdem (2021)](https://doi.org/10.1017/S1471068421000302) to assess roommate compatibility. The questionnaire covers sleep habits, cleanliness, smoking habits, room environment, and study habits.
-- Generate roommate recommendations using Personalized-SRTI (Stable Roommates with Ties and Incomplete Lists). Managers review recommendations, then assign residents to available beds under the dormitory placement and capacity rules.
-- Track dormitory, room, and bed inventory, current occupancy, and assignment history.
-- Track bills and verify recorded payments. Publish announcements and route resident maintenance requests and complaints to managers.
-- Export occupancy, billing, and resident concern reports as PDF or Excel files.
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-## System architecture
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-| Location | What lives there |
-| --- | --- |
-| `app/Services/` | Personalized roommate ranking, matching runs, and optional diversity comparisons |
-| `app/Http/Controllers/` | Accounts, applications, form publishing, inventory, bed assignments, matching, payments, concerns, notifications, and reports |
-| `app/Models/` and `database/migrations/` | Eloquent models and the database schema |
-| `routes/web.php` | Named web routes and access middleware |
-| `resources/views/` | Blade views grouped by module and shared components in components/ |
-| `resources/css/` and `resources/js/` | Bootstrap-based portal styles, PDF styles, and the application form builder |
-| `database/seeders/` | The provisional application form, six CMU dormitory records, and the local demo applicant |
-| `docs/` | Capstone proposal and development notes |
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Tech stack and local setup
+## Learning Laravel
 
-Use PHP 8.3 with Composer, Node.js 22.12 or later, and npm. The application uses Laravel 13, Blade, Bootstrap 5.3, Vite 8, Dompdf for PDF exports, and Laravel Excel for spreadsheets. Enable PHP ZIP support for spreadsheets and the PDO driver for your database.
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-1. Install dependencies and build the frontend.
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-   ~~~sh
-   composer install
-   npm install && npm run build
-   ~~~
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-2. Copy `.env.example` to `.env` and run `php artisan key:generate`. For SQLite, create an empty `database/database.sqlite` file and keep `DB_CONNECTION=sqlite`. For Laragon MySQL, create a dedicated local database and set `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in .env.
+## Agentic Development
 
-3. Initialize a disposable local database and start Laravel. The fresh migration command drops all tables in the configured database.
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
-   ~~~sh
-   php artisan migrate:fresh --seed
-   php artisan serve
-   ~~~
+```bash
+composer require laravel/boost --dev
 
-4. Open http://localhost:8000. For approval-triggered matching and configured email notifications, run `php artisan queue:work` in a second terminal.
+php artisan boost:install
+```
 
-### Local demo access
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-| Role | Email | Password | Seed source |
-| --- | --- | --- | --- |
-| Applicant | `test@example.com` | `password` | `DatabaseSeeder.php` and `UserFactory.php` |
+## Contributing
 
-`CmuDormitorySeeder.php` creates the six hall records. To try manager workflows, run `php artisan dormitory:create-manager` and enter your own credentials at the prompts. Add rooms and beds through the manager portal before testing assignments.
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
