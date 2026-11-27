@@ -1,5 +1,5 @@
-<x-student-auth-layout title="Create account" heading="Create your account" description="Start your CMU dormitory application with your student details.">
-    <form class="d-grid gap-3" method="post" action="{{ route('register.store') }}">
+<x-student-auth-layout class="student-auth-registration" title="Create account" heading="Create your account" description="Start your CMU dormitory application with your student details.">
+    <form class="d-grid gap-2" method="post" action="{{ route('register.store') }}">
         @csrf
         <div>
             <label class="form-label" for="name">Full name</label>
