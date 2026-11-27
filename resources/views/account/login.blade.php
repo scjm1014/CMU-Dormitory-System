@@ -8,6 +8,8 @@
 
         <x-student-auth-password id="password" label="Password" autocomplete="current-password" placeholder="Enter your password" />
 
+        <a class="student-auth-link ms-auto" href="{{ route('password.request') }}">Forgot password?</a>
+
         <button class="btn btn-primary w-100">Sign in</button>
     </form>
 
