@@ -1,0 +1,24 @@
+<x-portal-layout title="Announcements">
+    <h1 class="h2 mb-3">Announcements</h1>
+    @can('manage-dormitory')
+        <section class="portal-panel p-4 mb-4">
+            <h2 class="h5">Publish an announcement</h2>
+            <form method="post" action="{{ route('manage.announcements.publish') }}">
+                @csrf
+                <label class="d-block mb-3">Title<input name="title" class="form-control" value="{{ old('title') }}" maxlength="150" required></label>
+                <label class="d-block mb-3">Message<textarea name="body" class="form-control" maxlength="5000" required>{{ old('body') }}</textarea></label>
+                <button class="btn btn-primary">Publish announcement</button>
+            </form>
+        </section>
+    @endcan
+    @forelse ($announcements as $announcement)
+        <article class="portal-panel p-4 mb-3">
+            <h2 class="h5">{{ $announcement->title }}</h2>
+            <p class="text-secondary small">{{ $announcement->created_at->timezone('Asia/Manila')->format('M j, Y') }}</p>
+            <p class="mb-0" style="white-space: pre-line">{{ $announcement->body }}</p>
+        </article>
+    @empty
+        <p>No announcements have been published.</p>
+    @endforelse
+    {{ $announcements->links('pagination::bootstrap-5') }}
+</x-portal-layout>
