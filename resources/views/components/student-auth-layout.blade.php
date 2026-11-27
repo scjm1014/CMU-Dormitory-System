@@ -6,8 +6,7 @@
             <aside class="student-auth-brand d-flex flex-column justify-content-between">
                 <img class="student-auth-photo" src="{{ asset('images/cmu-campus-auth.png') }}" alt="">
                 <a class="student-auth-university text-decoration-none" href="{{ route('home') }}">
-                    <img class="student-auth-logo" src="{{ asset('images/cmu-logo.png') }}" width="88" height="88" alt="">
-                    <span>Central Mindanao<br>University</span>
+                    <img class="student-auth-logo" src="{{ asset('images/cmu-logo.png') }}" width="4374" height="1588" alt="Central Mindanao University home">
                 </a>
 
                 <div class="student-auth-brand-copy d-none d-lg-block">
