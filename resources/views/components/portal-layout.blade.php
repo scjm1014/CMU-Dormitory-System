@@ -5,12 +5,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }} | CMU Dormitory Services</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/cmu-favicon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
     <a class="visually-hidden-focusable" href="#main-content">Skip to content</a>
     @isset($guestPage)
         {{ $guestPage }}
+    @elseif (auth()->check() && ! auth()->user()->isManager())
+        <x-student-portal :title="$title">{{ $slot }}</x-student-portal>
     @else
         <x-portal-header />
 
