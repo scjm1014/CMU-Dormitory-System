@@ -17,45 +17,71 @@
         <p class="text-secondary mb-2">{{ $application->applicant->name }} · {{ $application->form->title }} · Version {{ $application->form->version }}</p>
         <x-student-record-status :status="$application->status" />
     </header>
-    @cannot('manage-dormitory')
-        @php
-            $documents = collect($application->form->sections)->pluck('questions')->collapse()
-                ->where('type', 'file')->whereStrict('enabled', true);
-            $requiredDocuments = $documents->whereStrict('required', true);
-            $submittedDocuments = $requiredDocuments->filter(fn ($question) => filled($application->answers[$question['id']] ?? null));
-        @endphp
-        <div class="row g-3 mb-4">
-            <div class="col-md-7">
-                <section class="portal-panel p-4 h-100">
+    @php
+        $documents = collect($application->form->sections)->pluck('questions')->collapse()
+            ->where('type', 'file')->whereStrict('enabled', true);
+        $requiredDocuments = $documents->whereStrict('required', true);
+        $submittedDocuments = $requiredDocuments->filter(fn ($question) => filled($application->answers[$question['id']] ?? null));
+    @endphp
+    <div class="row g-3 mb-4">
+        <div class="col-md-7">
+            <section class="portal-panel p-4 h-100">
+                @can('manage-dormitory')
+                    <h2 class="h5 mb-3">Decision</h2>
+                    <p class="text-secondary small">Decisions are recorded in the application history.</p>
+                    @if ($application->status === \App\Models\DormitoryApplication::SUBMITTED)
+                        <form method="post" action="{{ route('manage.applications.decide', $application) }}">
+                            @csrf
+                            @method('PATCH')
+                            @if ($halls->isNotEmpty())
+                                <label for="recommendation-hall" class="form-label">Dormitory for roommate recommendations (optional)</label>
+                                <select id="recommendation-hall" name="recommendation_dormitory_id" class="form-select mb-3">
+                                    <option value="">Use applicant preference if available</option>
+                                    @foreach ($halls as $hall)
+                                        <option value="{{ $hall->id }}">{{ $hall->name }}</option>
+                                    @endforeach
+                                </select>
+                            @endif
+                            <label class="form-label" for="remarks">Decision remarks (required for rejection)</label>
+                            <textarea id="remarks" name="remarks" maxlength="2000" class="form-control mb-3">{{ old('remarks') }}</textarea>
+                            <button name="status" value="approved" class="btn btn-primary">Approve application</button>
+                            <button name="status" value="rejected" class="btn btn-outline-danger">Reject application</button>
+                        </form>
+                    @endif
+                    @if ($application->status === \App\Models\DormitoryApplication::APPROVED)
+                        <a href="{{ route('manage.matching.index') }}">Review roommate recommendations</a>
+                    @endif
+                @else
                     <h2 class="h5 mb-3">Application progress</h2>
                     <x-student-application-progress :status="$application->status" />
                     <x-student-record-status :status="$application->status" />
-                </section>
-            </div>
-            <div class="col-md-5">
-                <section class="portal-panel p-4 h-100">
-                    <h2 class="h5">Document checklist</h2>
-                    @if ($requiredDocuments->isNotEmpty())
-                        <p class="small text-secondary">{{ $submittedDocuments->count() }} of {{ $requiredDocuments->count() }} required uploads received</p>
-                    @endif
-                    <ul class="list-unstyled mb-0">
-                        @forelse ($documents as $document)
-                            <li class="d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 border-bottom">
-                                {{ $document['label'] }}
-                                @if (filled($application->answers[$document['id']] ?? null))
-                                    <x-status-badge variant="success" class="rounded-pill">Uploaded</x-status-badge>
-                                @else
-                                    <x-status-badge variant="light" class="rounded-pill">{{ $document['required'] ? 'Missing' : 'Optional' }}</x-status-badge>
-                                @endif
-                            </li>
-                        @empty
-                            <li class="small text-secondary">This form has no document uploads.</li>
-                        @endforelse
-                    </ul>
-                </section>
-            </div>
+                @endcan
+            </section>
         </div>
-    @endcannot
+        <div class="col-md-5">
+            <section class="portal-panel p-4 h-100">
+                <h2 class="h5">Document checklist</h2>
+                @if ($requiredDocuments->isNotEmpty())
+                    <p class="small text-secondary">{{ $submittedDocuments->count() }} of {{ $requiredDocuments->count() }} required uploads received</p>
+                @endif
+                <ul class="list-unstyled mb-0">
+                    @forelse ($documents as $document)
+                        <li class="d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 border-bottom">
+                            {{ $document['label'] }}
+                            @if (filled($application->answers[$document['id']] ?? null))
+                                <a href="{{ route('applications.attachment', [$application, $document['id']]) }}">Download</a>
+                                <x-status-badge variant="success" class="rounded-pill">Uploaded</x-status-badge>
+                            @else
+                                <x-status-badge variant="light" class="rounded-pill">{{ $document['required'] ? 'Missing' : 'Optional' }}</x-status-badge>
+                            @endif
+                        </li>
+                    @empty
+                        <li class="small text-secondary">This form has no document uploads.</li>
+                    @endforelse
+                </ul>
+            </section>
+        </div>
+    </div>
     <section class="portal-panel p-4 mb-4">
         <h2 class="h5" id="submitted-answers">Submitted answers</h2>
         @foreach ($application->form->sections as $section)
@@ -118,29 +144,5 @@
                 </tbody>
             </table>
         </div>
-        @can('manage-dormitory')
-            @if ($application->status === \App\Models\DormitoryApplication::SUBMITTED)
-                <form method="post" action="{{ route('manage.applications.decide', $application) }}">
-                    @csrf
-                    @method('PATCH')
-                    @if ($halls->isNotEmpty())
-                        <label for="recommendation-hall" class="form-label">Dormitory for roommate recommendations (optional)</label>
-                        <select id="recommendation-hall" name="recommendation_dormitory_id" class="form-select mb-3">
-                            <option value="">Use applicant preference if available</option>
-                            @foreach ($halls as $hall)
-                                <option value="{{ $hall->id }}">{{ $hall->name }}</option>
-                            @endforeach
-                        </select>
-                    @endif
-                    <label class="form-label" for="remarks">Decision remarks (required for rejection)</label>
-                    <textarea id="remarks" name="remarks" maxlength="2000" class="form-control mb-3">{{ old('remarks') }}</textarea>
-                    <button name="status" value="approved" class="btn btn-primary">Approve application</button>
-                    <button name="status" value="rejected" class="btn btn-outline-danger">Reject application</button>
-                </form>
-            @endif
-            @if ($application->status === \App\Models\DormitoryApplication::APPROVED)
-                <a href="{{ route('manage.matching.index') }}">Review roommate recommendations</a>
-            @endif
-        @endcan
     </section>
 </x-portal-layout>
