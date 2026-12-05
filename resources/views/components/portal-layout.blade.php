@@ -12,26 +12,14 @@
     <a class="visually-hidden-focusable" href="#main-content">Skip to content</a>
     @isset($guestPage)
         {{ $guestPage }}
-    @elseif (auth()->check() && ! auth()->user()->isManager())
+    @elseif (auth()->check())
         <x-student-portal :title="$title" :application-wizard="$applicationWizard">{{ $slot }}</x-student-portal>
     @else
         <x-portal-header />
 
         <main id="main-content" class="container py-4 py-lg-5">
-            @auth
-                <div class="row g-4">
-                    <div class="col-lg-3">
-                        <x-portal-sidebar />
-                    </div>
-                    <div class="col-lg-9">
-                        <x-portal-feedback />
-                        {{ $slot }}
-                    </div>
-                </div>
-            @else
-                <x-portal-feedback />
-                {{ $slot }}
-            @endauth
+            <x-portal-feedback />
+            {{ $slot }}
         </main>
     @endisset
 </body>
