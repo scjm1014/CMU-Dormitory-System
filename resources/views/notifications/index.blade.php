@@ -41,7 +41,7 @@
     @else
         <section class="portal-panel p-4">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <h1 class="h2 mb-0">Notifications</h1>
+                <h1 class="h2 mb-0">Operations notifications</h1>
                 <a class="btn btn-outline-success btn-sm" href="{{ route('announcements.index') }}">Announcements</a>
             </div>
             @forelse ($notifications as $notification)
@@ -55,6 +55,14 @@
                 <p>You have no notifications yet.</p>
             @endforelse
             {{ $notifications->links('pagination::bootstrap-5') }}
+        </section>
+        <section class="portal-panel p-4 mt-4">
+            <h2 class="h5">Review queues</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary" href="{{ route('manage.applications.index', ['status' => 'submitted']) }}">Review applications</a>
+                <a class="btn btn-outline-success" href="{{ route('bills.index') }}">Review bills and payments</a>
+                <a class="btn btn-outline-success" href="{{ route('concerns.index', ['type' => 'maintenance']) }}">View maintenance requests</a>
+            </div>
         </section>
     @endif
 </x-portal-layout>
