@@ -50,7 +50,7 @@
                             </select>
                             @break
                         @case('file')
-                            <input class="form-control" type="file" id="{{ $id }}" name="{{ $name }}" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="{{ $id }}-hint" @required($required)>
+                            <input class="form-control student-document-upload" type="file" id="{{ $id }}" name="{{ $name }}" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="{{ $id }}-hint" @required($required)>
                             <small class="form-text" id="{{ $id }}-hint">PDF, JPEG, or PNG. Maximum 4 MB.</small>
                             @break
                         @default
