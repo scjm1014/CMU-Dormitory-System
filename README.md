@@ -37,14 +37,24 @@ Use PHP 8.3 with Composer, Node.js 22.12 or later, and npm. The application uses
 
 2. Copy `.env.example` to `.env` and run `php artisan key:generate`. For SQLite, create an empty `database/database.sqlite` file and keep `DB_CONNECTION=sqlite`. For Laragon MySQL, create a dedicated local database and set `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in .env.
 
-3. Initialize a disposable local database and start Laravel. The fresh migration command drops all tables in the configured database.
+3. Initialize a disposable local database. The fresh migration command drops all tables in the configured database.
 
    ~~~sh
    php artisan migrate:fresh --seed
-   php artisan serve
    ~~~
 
-4. Open http://localhost:8000. For approval-triggered matching and configured email notifications, run `php artisan queue:work` in a second terminal.
+### Run the app locally
+
+After the initial setup, open Laragon Terminal and run:
+
+~~~powershell
+cd C:\laragon\www\CMU-Dormitory-System
+php artisan serve
+~~~
+
+Keep the terminal open and visit <http://127.0.0.1:8000>. The loading screen takes guests to sign-in.
+
+For live CSS or JavaScript updates, run `npm run dev` in a second terminal from the project folder. For approval-triggered matching and configured email notifications, run `php artisan queue:work` in a separate terminal.
 
 ### Local account setup
 
