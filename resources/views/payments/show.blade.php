@@ -1,6 +1,6 @@
 <x-portal-layout title="Dormitory bill">
-    @php($residentPayment = auth()->user()->role === \App\Models\User::RESIDENT && in_array($bill->status(), ['Pending', 'Overdue']))
-    <div @class(['resident-bill-panels' => $residentPayment])>
+    @php($showPaymentPanels = in_array($bill->status(), ['Pending', 'Overdue']) && (! auth()->user()->isManager() || $bill->payments->isNotEmpty()))
+    <div @class(['resident-bill-panels' => $showPaymentPanels])>
     <section class="portal-panel p-4 mb-4">
         <a href="{{ route('bills.index') }}">All bills</a>
         <h1 class="h2 mt-2">{{ $bill->description }}</h1>
