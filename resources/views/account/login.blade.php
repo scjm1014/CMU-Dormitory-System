@@ -1,4 +1,4 @@
-<x-student-auth-layout title="Sign in" heading="Welcome back" description="Use your account email to continue to CMU Dormitory Services.">
+<x-student-auth-layout title="Sign in" portal-label="CMU Dormitory Portal" heading="Welcome back" description="Use your account email to continue to CMU Dormitory Services.">
     <form class="d-grid gap-4" method="post" action="{{ route('login.store') }}">
         @csrf
         <div>

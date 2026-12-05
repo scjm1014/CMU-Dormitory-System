@@ -1,4 +1,4 @@
-@props(['title', 'heading', 'description'])
+@props(['title', 'heading', 'description', 'portalLabel' => 'Student portal'])
 
 <x-portal-layout :title="$title">
     <x-slot:guestPage>
@@ -18,7 +18,7 @@
 
             <main id="main-content" class="student-auth-main">
                 <div class="student-auth-page mx-auto w-100">
-                    <p class="student-auth-eyebrow text-center fw-bold">Student portal / {{ $title }}</p>
+                    <p class="student-auth-eyebrow text-center fw-bold">{{ $portalLabel }} / {{ $title }}</p>
                     <section class="card student-auth-card" aria-labelledby="student-auth-heading">
                         <h1 id="student-auth-heading" class="h2 fw-semibold">{{ $heading }}</h1>
                         <p class="student-auth-description">{{ $description }}</p>
