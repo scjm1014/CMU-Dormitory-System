@@ -25,7 +25,7 @@
     </section>
     @foreach ($pairs as $pair)
         <section class="portal-panel p-4 mb-4">
-            <p class="badge text-bg-success">Stable candidate pair</p>
+            <p><x-status-badge variant="success" class="rounded-pill">Stable candidate pair</x-status-badge></p>
             <x-roommate-comparison :pair="$pair" />
             @include('matching.review', ['pair' => $pair])
         </section>
@@ -51,7 +51,8 @@
         @endif
     </section>
     <section class="portal-panel p-4">
-        <h2 class="h5">Personalized preference lists</h2>
+        <h2 class="h5">Ranked candidates</h2>
+        <p class="small text-secondary">Ranks reflect questionnaire preferences and their importance. Managers review the explanations before assigning beds.</p>
         @foreach ($result['ranks'] as $studentId => $ranking)
             <details class="border-top py-2">
                 <summary>{{ $users[$studentId]->name }}</summary>
