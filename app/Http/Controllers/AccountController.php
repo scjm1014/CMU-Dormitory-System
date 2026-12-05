@@ -2,6 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Bill;
+use App\Models\DormitoryApplication;
+use App\Models\Payment;
+use App\Models\ResidentConcern;
+use App\Models\RoomAssignment;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\View\View;
@@ -25,11 +30,37 @@ class AccountController extends Controller
         }
 
         $application = $user->dormitoryApplications()->latest('id')->first();
-        $assignment = $user->role === User::RESIDENT
-            ? $user->roomAssignments()->active()->with('bed.room.dormitory')->first()
+        if ($user->role === User::APPLICANT) {
+            return view('account.dashboard', compact('user', 'application'));
+        }
+
+        $assignment = $this->activeAssignment($user);
+        $outstanding = Bill::query()->whereBelongsTo($user, 'student')
+            ->whereDoesntHave('payments', fn ($query) => $query->where('status', Payment::VERIFIED))
+            ->selectRaw('COALESCE(SUM(amount_centavos), 0) as balance, MIN(due_date) as earliest_due')
+            ->toBase()->first();
+        $concerns = ResidentConcern::query()->whereBelongsTo($user, 'resident')->latest('updated_at')->latest('id')->limit(5)->get();
+        $latestUpdate = $user->notifications()->first();
+
+        return view('account.dashboard', compact('user', 'application', 'assignment', 'outstanding', 'concerns', 'latestUpdate'));
+    }
+
+    public function profile(Request $request): View
+    {
+        $user = $request->user();
+        $assignment = $user->role === User::RESIDENT ? $this->activeAssignment($user) : null;
+        $application = $user->role === User::RESIDENT
+            ? $user->dormitoryApplications()->where('status', DormitoryApplication::APPROVED)
+                ->when($assignment?->dormitory_application_id, fn ($query, $id) => $query->whereKey($id))
+                ->with('history')->latest('id')->first()
             : null;
 
-        return view('account.dashboard', compact('user', 'application', 'assignment'));
+        return view('account.profile', compact('assignment', 'application'));
+    }
+
+    private function activeAssignment(User $user): ?RoomAssignment
+    {
+        return $user->roomAssignments()->active()->with('bed.room.dormitory')->first();
     }
 
     public function register(Request $request): RedirectResponse
