@@ -1,6 +1,9 @@
 <x-portal-layout title="Billing and payments">
     <section class="portal-panel p-4 mb-4">
         <h1 class="h2">Billing and payments</h1>
+        @unless ($manager)
+            <p class="text-secondary">Open a bill to view the amount due, payment instructions, and verification history.</p>
+        @endunless
         @if ($manager)
             <a href="{{ route('manage.payment-methods.index') }}">Configure payment methods</a>
         @endif
@@ -15,7 +18,7 @@
                         <td>{{ $bill->dormitory->name }}</td>
                         <td>PHP {{ $bill->formattedAmount() }}</td>
                         <td>{{ $bill->due_date->format('M j, Y') }}</td>
-                        <td>{{ $bill->status() }}</td>
+                        <td><x-student-record-status :status="$bill->status()" /></td>
                     </tr>
                 @empty
                     <tr><td colspan="{{ $manager ? 6 : 5 }}">No bills to display.</td></tr>
