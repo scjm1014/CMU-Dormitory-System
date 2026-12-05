@@ -1,7 +1,11 @@
 @php
     $type = request('type');
     $separateResidentPage = ! $manager && in_array($type, ['maintenance', 'complaint'], true);
-    $sectionTitle = $separateResidentPage ? ($type === 'maintenance' ? 'Maintenance requests' : 'Complaints') : 'Maintenance and complaints';
+    $sectionTitle = $separateResidentPage ? ($type === 'maintenance' ? 'Maintenance requests' : 'Complaints') : match ($type) {
+        'maintenance' => 'Maintenance operations',
+        'complaint' => 'Resident complaints',
+        default => 'Maintenance and complaints',
+    };
 @endphp
 
 <x-portal-layout :title="$sectionTitle">
@@ -40,7 +44,10 @@
         </section>
     @else
     <section class="portal-panel p-4">
-        <h1 class="h2">Maintenance and complaints</h1>
+        <h1 class="h2">{{ $sectionTitle }}</h1>
+        @if ($manager)
+            <p class="text-secondary">Review resident requests, record staff responses, and track resolutions.</p>
+        @endif
         @can('submit-concerns')
             <div class="d-flex flex-wrap gap-2 mb-4">
                 @foreach (\App\Models\ResidentConcern::TYPES as $type => $label)
