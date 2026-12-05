@@ -11,7 +11,7 @@
         @if ($concern->photo_path)<a href="{{ route('concerns.photo', $concern) }}">Download attached photo</a>@endif
     </section>
     <section class="portal-panel p-4 mb-4">
-        <h2 class="h5">Progress history</h2>
+        <h2 class="h5 mb-3">Progress history</h2>
         @foreach ($concern->updates as $update)
             <article class="border-top py-2">
                 <h3 class="h6">{{ \App\Models\ResidentConcern::STATUSES[$update->status] }} · {{ $update->created_at->timezone('Asia/Manila')->format('M j, Y g:i A') }}</h3>
