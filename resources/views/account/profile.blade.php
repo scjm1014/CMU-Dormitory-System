@@ -1,6 +1,6 @@
 <x-portal-layout title="My profile">
     <header class="mb-4">
-        <h1>My profile</h1>
+        <h1>{{ auth()->user()->isManager() ? 'Manager account settings' : 'My profile' }}</h1>
         @if (auth()->user()->role === \App\Models\User::RESIDENT)
             <p class="text-secondary mb-0">Your student record, emergency contact, and assigned residence.</p>
         @endif
@@ -10,6 +10,9 @@
     @endif
     <section class="portal-panel p-4 mb-4">
         <h2 class="h5">Account details</h2>
+        @can('manage-dormitory')
+            <p><x-status-badge variant="success" class="rounded-pill">Dormitory Manager</x-status-badge></p>
+        @endcan
         <p class="text-secondary">{{ auth()->user()->email }}</p>
         <form method="post" action="{{ route('profile.update') }}">
             @csrf
