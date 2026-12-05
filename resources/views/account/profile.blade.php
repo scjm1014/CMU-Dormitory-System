@@ -1,5 +1,13 @@
 <x-portal-layout title="My profile">
-    <h1 class="h2 mb-4">My profile</h1>
+    <header class="mb-4">
+        <h1>My profile</h1>
+        @if (auth()->user()->role === \App\Models\User::RESIDENT)
+            <p class="text-secondary mb-0">Your student record, emergency contact, and assigned residence.</p>
+        @endif
+    </header>
+    @if (auth()->user()->role === \App\Models\User::RESIDENT)
+        <x-resident-profile :assignment="$assignment" :application="$application" />
+    @endif
     <section class="portal-panel p-4 mb-4">
         <h2 class="h5">Account details</h2>
         <p class="text-secondary">{{ auth()->user()->email }}</p>
