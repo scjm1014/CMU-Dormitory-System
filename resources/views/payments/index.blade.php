@@ -1,6 +1,16 @@
 <x-portal-layout title="Billing and payments">
+    @if ($manager)
+    <header class="mb-4">
+        <h1>Billing and payment verification</h1>
+        <p class="text-secondary mb-0">Open a bill to review submitted proof, record cashier payments, or send a reminder.</p>
+    </header>
+    @endif
     <section class="portal-panel p-4 mb-4">
-        <h1 class="h2">Billing and payments</h1>
+        @if ($manager)
+            <h2 class="h5">Payment records</h2>
+        @else
+            <h1 class="h2">Billing and payments</h1>
+        @endif
         @unless ($manager)
             <p class="text-secondary">Open a bill to view the amount due, payment instructions, and verification history.</p>
         @endunless
