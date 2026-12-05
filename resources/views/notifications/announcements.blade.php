@@ -1,5 +1,8 @@
 <x-portal-layout title="Announcements">
-    <h1 class="h2 mb-3">Announcements</h1>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h1 class="h2 mb-0">Announcements</h1>
+        <a class="btn btn-outline-success btn-sm" href="{{ route('notifications.index') }}">Notifications</a>
+    </div>
     @can('manage-dormitory')
         <section class="portal-panel p-4 mb-4">
             <h2 class="h5">Publish an announcement</h2>
