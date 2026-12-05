@@ -53,11 +53,11 @@
         <header class="student-portal-topbar d-flex flex-wrap align-items-center justify-content-between gap-2">
             <span class="text-secondary">Dormitory Services</span>
             <nav class="d-flex flex-wrap align-items-center gap-3" aria-label="Account navigation">
-                <a class="student-portal-notifications d-inline-flex align-items-center gap-1 p-2 text-decoration-none" href="{{ route('notifications.index') }}" @if (request()->routeIs('notifications.*')) aria-current="page" @endif>
+                <a class="student-portal-notifications position-relative d-inline-flex align-items-center p-2 text-decoration-none" href="{{ route('notifications.index') }}" @if (request()->routeIs('notifications.*')) aria-current="page" @endif>
                     <x-student-portal-icon name="bell" />
                     <span class="visually-hidden">Notifications</span>
                     @if ($unreadCount = auth()->user()->unreadNotifications()->count())
-                        <x-status-badge variant="warning">{{ $unreadCount }}</x-status-badge>
+                        <x-status-badge variant="warning" class="position-absolute top-0 start-100 translate-middle rounded-pill"><span aria-hidden="true">{{ $unreadCount > 99 ? '99+' : $unreadCount }}</span><span class="visually-hidden">{{ $unreadCount }} unread</span></x-status-badge>
                     @endif
                 </a>
                 <details class="portal-account-menu">
