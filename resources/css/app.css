@@ -461,3 +461,23 @@ html:has(.student-auth-registration) { overflow-y: auto; }
 
     .student-portal-nav { grid-template-columns: minmax(0, 1fr); }
 }
+
+.applicant-step { scroll-margin-top: 5.5rem; }
+
+.applicant-step h1:focus { outline: none; }
+
+.applicant-form-fields > fieldset:last-child {
+    border-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+@media (min-width: 768px) {
+    .applicant-form-fields > fieldset {
+        display: grid;
+        gap: 0 1rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+#application-history, #submitted-answers, #submitted-questionnaire { scroll-margin-top: 5.5rem; }

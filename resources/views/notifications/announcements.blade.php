@@ -3,6 +3,9 @@
         <h1 class="h2 mb-0">Announcements</h1>
         <a class="btn btn-outline-success btn-sm" href="{{ route('notifications.index') }}">Notifications</a>
     </div>
+    @if (auth()->user()->role === \App\Models\User::APPLICANT)
+        <p class="text-secondary mb-4">Dormitory notices and information for applicants.</p>
+    @endif
     @can('manage-dormitory')
         <section class="portal-panel p-4 mb-4">
             <h2 class="h5">Publish an announcement</h2>

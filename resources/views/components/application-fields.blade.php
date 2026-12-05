@@ -1,7 +1,14 @@
-@props(['form', 'preview' => false])
+@props(['form', 'preview' => false, 'group' => null])
 @foreach ($form->sections as $section)
     @php
         $questions = collect($section['questions'])->whereStrict('enabled', true);
+        if ($group) {
+            $questions = $questions->filter(fn ($question) => $group === match (true) {
+                $question['type'] === 'file' => 'documents',
+                $question['id'] === 'hall' => 'preference',
+                default => 'information',
+            });
+        }
     @endphp
     @continue($questions->isEmpty())
     <fieldset class="border-bottom pb-4 mb-4">

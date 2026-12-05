@@ -1,4 +1,4 @@
-@props(['title'])
+@props(['title', 'applicationWizard' => false])
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -13,7 +13,7 @@
     @isset($guestPage)
         {{ $guestPage }}
     @elseif (auth()->check() && ! auth()->user()->isManager())
-        <x-student-portal :title="$title">{{ $slot }}</x-student-portal>
+        <x-student-portal :title="$title" :application-wizard="$applicationWizard">{{ $slot }}</x-student-portal>
     @else
         <x-portal-header />
 

@@ -1,4 +1,17 @@
 <x-portal-layout title="Application #{{ $application->id }}">
+    @if (auth()->user()->role === \App\Models\User::APPLICANT && session('status') === 'Application submitted.')
+        <header class="mb-4">
+            <h1>Application submitted</h1>
+            <p class="text-secondary mb-0">Your application has been sent to dormitory staff for review.</p>
+        </header>
+        <section class="portal-panel p-4 mb-4">
+            <h2 class="h5">Submission received</h2>
+            <p><x-status-badge variant="success" class="rounded-pill">Application submitted</x-status-badge></p>
+            <p class="student-portal-value">Application #{{ $application->id }}</p>
+            <a class="btn btn-primary" href="{{ route('applications.show', $application) }}#application-history">Track application</a>
+        </section>
+    @endif
+
     <header class="mb-4">
         <h1 class="h2">Application #{{ $application->id }}</h1>
         <p class="text-secondary mb-2">{{ $application->applicant->name }} · {{ $application->form->title }} · Version {{ $application->form->version }}</p>
@@ -44,7 +57,7 @@
         </div>
     @endcannot
     <section class="portal-panel p-4 mb-4">
-        <h2 class="h5">Submitted answers</h2>
+        <h2 class="h5" id="submitted-answers">Submitted answers</h2>
         @foreach ($application->form->sections as $section)
             <h2 class="h5">{{ $section['title'] }}</h2>
             <dl>
@@ -70,7 +83,7 @@
         @endforeach
     </section>
     <section class="portal-panel p-4 mb-4">
-        <h2 class="h5">Roommate questionnaire</h2>
+        <h2 class="h5" id="submitted-questionnaire">Roommate questionnaire</h2>
         <p class="small text-secondary">{{ $application->questionnaire->count() }} of {{ count(\App\Models\QuestionnaireResponse::CRITERIA) }} criteria answered</p>
         <dl class="mb-0">
             @foreach ($application->questionnaire as $response)
@@ -91,12 +104,20 @@
         </dl>
     </section>
     <section class="portal-panel p-4">
-        <h2 class="h5">Status history</h2>
-        <ul>
-            @foreach ($application->history as $change)
-                <li>{{ ucfirst($change->status) }} · {{ $change->created_at->timezone('Asia/Manila')->format('M j, Y g:i A') }} @if ($change->remarks) — {{ $change->remarks }} @endif</li>
-            @endforeach
-        </ul>
+        <h2 class="h5" id="application-history">Application tracking</h2>
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead><tr><th scope="col">Date</th><th scope="col">Application update</th></tr></thead>
+                <tbody>
+                    @foreach ($application->history as $change)
+                        <tr>
+                            <td>{{ $change->created_at->timezone('Asia/Manila')->format('M j, Y g:i A') }}</td>
+                            <td><x-student-record-status :status="$change->status" /> @if ($change->remarks) {{ $change->remarks }} @endif</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
         @can('manage-dormitory')
             @if ($application->status === \App\Models\DormitoryApplication::SUBMITTED)
                 <form method="post" action="{{ route('manage.applications.decide', $application) }}">
