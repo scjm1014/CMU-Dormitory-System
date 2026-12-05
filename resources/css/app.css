@@ -481,3 +481,14 @@ html:has(.student-auth-registration) { overflow-y: auto; }
 }
 
 #application-history, #submitted-answers, #submitted-questionnaire { scroll-margin-top: 5.5rem; }
+
+#move-in-information,
+#new-concern { scroll-margin-top: 5.5rem; }
+
+@media (min-width: 1200px) {
+    .resident-bill-panels {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
