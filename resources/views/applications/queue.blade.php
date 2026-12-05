@@ -1,7 +1,11 @@
 <x-portal-layout title="Application review">
+    <header class="mb-4">
+        <h1>Dormitory applications</h1>
+        <p class="text-secondary mb-0">Open an application to review its answers, supporting documents, and decision history.</p>
+    </header>
     <section class="portal-panel p-4">
-        <h1 class="h2">Application review</h1>
-        <form method="get" class="d-flex align-items-end gap-2 mb-3">
+        <h2 class="h5">Review queue</h2>
+        <form method="get" class="d-flex flex-wrap align-items-end gap-2 mb-3">
             <label>Status
                 <select class="form-select" name="status">
                     <option value="">All</option>
