@@ -1,8 +1,50 @@
 <x-portal-layout title="Application #{{ $application->id }}">
-    <section class="portal-panel p-4 mb-4">
+    <header class="mb-4">
         <h1 class="h2">Application #{{ $application->id }}</h1>
-        <p>{{ $application->applicant->name }} · {{ ucfirst($application->status) }}</p>
-        <p>{{ $application->form->title }} · Version {{ $application->form->version }}</p>
+        <p class="text-secondary mb-2">{{ $application->applicant->name }} · {{ $application->form->title }} · Version {{ $application->form->version }}</p>
+        <x-student-record-status :status="$application->status" />
+    </header>
+    @cannot('manage-dormitory')
+        @php
+            $documents = collect($application->form->sections)->pluck('questions')->collapse()
+                ->where('type', 'file')->whereStrict('enabled', true);
+            $requiredDocuments = $documents->whereStrict('required', true);
+            $submittedDocuments = $requiredDocuments->filter(fn ($question) => filled($application->answers[$question['id']] ?? null));
+        @endphp
+        <div class="row g-3 mb-4">
+            <div class="col-md-7">
+                <section class="portal-panel p-4 h-100">
+                    <h2 class="h5 mb-3">Application progress</h2>
+                    <x-student-application-progress :status="$application->status" />
+                    <x-student-record-status :status="$application->status" />
+                </section>
+            </div>
+            <div class="col-md-5">
+                <section class="portal-panel p-4 h-100">
+                    <h2 class="h5">Document checklist</h2>
+                    @if ($requiredDocuments->isNotEmpty())
+                        <p class="small text-secondary">{{ $submittedDocuments->count() }} of {{ $requiredDocuments->count() }} required uploads received</p>
+                    @endif
+                    <ul class="list-unstyled mb-0">
+                        @forelse ($documents as $document)
+                            <li class="d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 border-bottom">
+                                {{ $document['label'] }}
+                                @if (filled($application->answers[$document['id']] ?? null))
+                                    <x-status-badge variant="success" class="rounded-pill">Uploaded</x-status-badge>
+                                @else
+                                    <x-status-badge variant="light" class="rounded-pill">{{ $document['required'] ? 'Missing' : 'Optional' }}</x-status-badge>
+                                @endif
+                            </li>
+                        @empty
+                            <li class="small text-secondary">This form has no document uploads.</li>
+                        @endforelse
+                    </ul>
+                </section>
+            </div>
+        </div>
+    @endcannot
+    <section class="portal-panel p-4 mb-4">
+        <h2 class="h5">Submitted answers</h2>
         @foreach ($application->form->sections as $section)
             <h2 class="h5">{{ $section['title'] }}</h2>
             <dl>
@@ -26,8 +68,11 @@
                 @endforeach
             </dl>
         @endforeach
+    </section>
+    <section class="portal-panel p-4 mb-4">
         <h2 class="h5">Roommate questionnaire</h2>
-        <dl>
+        <p class="small text-secondary">{{ $application->questionnaire->count() }} of {{ count(\App\Models\QuestionnaireResponse::CRITERIA) }} criteria answered</p>
+        <dl class="mb-0">
             @foreach ($application->questionnaire as $response)
                 @php
                     [$label, $options] = \App\Models\QuestionnaireResponse::CRITERIA[$response->criterion];
