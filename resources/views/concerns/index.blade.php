@@ -29,7 +29,7 @@
         </form>
         <div class="table-responsive">
             <table class="table align-middle">
-                <thead><tr><th>Subject</th><th>Type</th>@if ($manager)<th>Resident</th>@endif<th>Priority</th><th>Status</th></tr></thead>
+                <thead><tr><th>Subject</th><th>Type</th>@if ($manager)<th>Resident</th>@endif<th>Priority</th><th>Status</th><th>Updated</th></tr></thead>
                 <tbody>
                 @forelse ($concerns as $concern)
                     <tr>
@@ -37,10 +37,11 @@
                         <td>{{ \App\Models\ResidentConcern::TYPES[$concern->type] }}</td>
                         @if ($manager)<td>{{ $concern->resident->name }}</td>@endif
                         <td>{{ ucfirst($concern->priority) }}</td>
-                        <td>{{ \App\Models\ResidentConcern::STATUSES[$concern->status] }}</td>
+                        <td><x-student-record-status :status="$concern->status" :label="\App\Models\ResidentConcern::STATUSES[$concern->status]" /></td>
+                        <td>{{ $concern->updated_at->timezone('Asia/Manila')->format('M j, Y') }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="{{ $manager ? 5 : 4 }}">No concerns match these filters.</td></tr>
+                    <tr><td colspan="{{ $manager ? 6 : 5 }}">No concerns match these filters.</td></tr>
                 @endforelse
                 </tbody>
             </table>
