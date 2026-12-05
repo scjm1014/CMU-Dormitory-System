@@ -6,9 +6,9 @@
         <div class="row align-items-center">
             <dl class="col-md-8">
                 <dt>Bill reference</dt><dd>{{ $bill->reference }}</dd>
-                <dt>Amount</dt><dd>PHP {{ $bill->formattedAmount() }}</dd>
+                <dt>Amount</dt><dd class="student-portal-value">PHP {{ $bill->formattedAmount() }}</dd>
                 <dt>Due date</dt><dd>{{ $bill->due_date->format('M j, Y') }}</dd>
-                <dt>Status</dt><dd>{{ $bill->status() }}</dd>
+                <dt>Status</dt><dd><x-student-record-status :status="$bill->status()" /></dd>
             </dl>
             <div class="col-md-4">
                 <img src="{{ route('bills.qr', $bill) }}" width="140" height="140" alt="QR containing internal bill reference {{ $bill->reference }}">
@@ -81,7 +81,7 @@
         <h2 class="h5">Payment history</h2>
         @forelse ($bill->payments as $payment)
             <article class="border-top py-3">
-                <h3 class="h6">{{ \App\Models\PaymentMethod::LABELS[$payment->method] }} · {{ ucfirst(str_replace('_', ' ', $payment->status)) }}</h3>
+                <h3 class="h6">{{ \App\Models\PaymentMethod::LABELS[$payment->method] }} <x-student-record-status :status="$payment->status" /></h3>
                 <p>{{ $payment->payment_date->format('M j, Y') }} · {{ $payment->transaction_reference }}</p>
                 @if ($payment->proof_path)<p><a href="{{ route('payments.proof', $payment) }}">Download submitted proof</a></p>@endif
                 @if ($payment->remarks)<p>{{ $payment->remarks }}</p>@endif
