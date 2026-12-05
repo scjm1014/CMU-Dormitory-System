@@ -1,6 +1,6 @@
 <x-portal-layout :title="$concern->subject">
     <section class="portal-panel p-4 mb-4">
-        <a href="{{ route('concerns.index') }}">Back to maintenance and complaints</a>
+        <a href="{{ route('concerns.index', ['type' => $concern->type]) }}">Back to maintenance and complaints</a>
         <h1 class="h2 mt-2">{{ $concern->subject }}</h1>
         <p>{{ \App\Models\ResidentConcern::TYPES[$concern->type] }} · {{ $concern->category }} · {{ \App\Models\ResidentConcern::STATUSES[$concern->status] }}</p>
         <p>Submitted by {{ $concern->resident->name }} on {{ $concern->created_at->timezone('Asia/Manila')->format('M j, Y') }}.</p>

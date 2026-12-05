@@ -1,4 +1,6 @@
 <x-portal-layout title="Dormitory bill">
+    @php($residentPayment = auth()->user()->role === \App\Models\User::RESIDENT && in_array($bill->status(), ['Pending', 'Overdue']))
+    <div @class(['resident-bill-panels' => $residentPayment])>
     <section class="portal-panel p-4 mb-4">
         <a href="{{ route('bills.index') }}">All bills</a>
         <h1 class="h2 mt-2">{{ $bill->description }}</h1>
@@ -45,7 +47,8 @@
                     <button class="btn btn-outline-success">Send payment reminder</button>
                 </form>
             @else
-                <h2 class="h5">Payment instructions</h2>
+                <h2 class="h5">Submit payment proof</h2>
+                <p class="text-secondary small">Pay using an authorized method below. Submitted payment records are reviewed by staff.</p>
                 @forelse ($methods as $method)
                     <details class="border-bottom py-2">
                         <summary>{{ \App\Models\PaymentMethod::LABELS[$method->code] }}</summary>
@@ -77,8 +80,9 @@
             @endcan
         </section>
     @endif
+    </div>
     <section class="portal-panel p-4">
-        <h2 class="h5">Payment history</h2>
+        <h2 class="h5">Payment review &amp; history</h2>
         @forelse ($bill->payments as $payment)
             <article class="border-top py-3">
                 <h3 class="h6">{{ \App\Models\PaymentMethod::LABELS[$payment->method] }} <x-student-record-status :status="$payment->status" /></h3>

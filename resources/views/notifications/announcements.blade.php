@@ -6,6 +6,9 @@
     @if (auth()->user()->role === \App\Models\User::APPLICANT)
         <p class="text-secondary mb-4">Dormitory notices and information for applicants.</p>
     @endif
+    @if (auth()->user()->role === \App\Models\User::RESIDENT)
+        <p class="text-secondary mb-4">Read notices from your dormitory manager.</p>
+    @endif
     @can('manage-dormitory')
         <section class="portal-panel p-4 mb-4">
             <h2 class="h5">Publish an announcement</h2>

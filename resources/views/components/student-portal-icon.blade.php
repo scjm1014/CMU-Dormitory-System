@@ -31,5 +31,9 @@
         @case('megaphone')
             <path d="M3 9h5l11-5v14L8 14H3zm4 5 2 6h3l-2-5m9-6h2m-2 4h2" />
             @break
+        @case('user')
+            <circle cx="12" cy="7" r="3.5" />
+            <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2" />
+            @break
     @endswitch
 </svg>

@@ -1,11 +1,13 @@
 <x-portal-layout title="Notifications">
-    @if (auth()->user()->role === \App\Models\User::APPLICANT)
+    @php($residentPortal = auth()->user()->role === \App\Models\User::RESIDENT)
+
+    @if (! auth()->user()->isManager())
         <header class="mb-4">
             <h1>Notifications</h1>
-            <p class="text-secondary mb-0">Application updates and other dormitory notices.</p>
+            <p class="text-secondary mb-0">{{ $residentPortal ? 'Updates about your payments, room, and service requests.' : 'Application updates and other dormitory notices.' }}</p>
         </header>
         <section class="portal-panel p-4">
-            <h2 class="h5 mb-3">Updates</h2>
+            <h2 class="h5 mb-3">{{ $residentPortal ? 'Resident updates' : 'Updates' }}</h2>
             <div class="table-responsive">
                 <table class="table align-middle">
                     <thead><tr><th scope="col">Notification</th><th scope="col">Received</th></tr></thead>
@@ -29,6 +31,13 @@
             </div>
             {{ $notifications->links('pagination::bootstrap-5') }}
         </section>
+        @if ($residentPortal)
+            <section class="portal-panel p-4 mt-4">
+                <h2 class="h5">Payment verification</h2>
+                <p class="text-secondary">Open Billing &amp; payments to see the review status and history for each bill.</p>
+                <a class="btn btn-outline-success" href="{{ route('bills.index') }}">View payment details</a>
+            </section>
+        @endif
     @else
         <section class="portal-panel p-4">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">

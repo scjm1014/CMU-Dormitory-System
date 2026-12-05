@@ -33,7 +33,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware(EnsureActiveAccount::class)->group(function () {
         Route::get('/dashboard', [AccountController::class, 'dashboard'])->name('dashboard');
-        Route::view('/profile', 'account.profile')->name('profile.edit');
+        Route::get('/profile', [AccountController::class, 'profile'])->name('profile.edit');
         Route::patch('/profile', [AccountController::class, 'updateProfile'])->name('profile.update');
         Route::put('/profile/password', [AccountController::class, 'updatePassword'])->name('profile.password');
         Route::put('/profile/optional-background', [DiversityProfileController::class, 'update'])->name('profile.diversity');

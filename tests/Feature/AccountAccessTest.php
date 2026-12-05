@@ -2,6 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Bill;
+use App\Models\Payment;
+use App\Models\ResidentConcern;
+use App\Models\RoomAssignment;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -99,6 +103,37 @@ class AccountAccessTest extends TestCase
         }
 
         Notification::assertNothingSent();
+    }
+
+    public function test_resident_portal_only_shows_own_requests_and_unsettled_balance(): void
+    {
+        $resident = User::factory()->create(['role' => User::RESIDENT]);
+        $assignment = RoomAssignment::factory()->create(['user_id' => $resident->id]);
+        $pending = Bill::factory()->create(['user_id' => $resident->id, 'amount_centavos' => 125000]);
+        $paid = Bill::factory()->create(['user_id' => $resident->id, 'amount_centavos' => 990099]);
+        Bill::factory()->create(['amount_centavos' => 870000]);
+
+        Payment::factory()->create(['bill_id' => $pending->id, 'status' => Payment::REVIEW]);
+        Payment::factory()->create(['bill_id' => $paid->id, 'status' => Payment::VERIFIED]);
+        ResidentConcern::factory()->create(['user_id' => $resident->id, 'subject' => 'My broken fan']);
+        ResidentConcern::factory()->create(['subject' => 'Private issue for another resident']);
+
+        $this->actingAs($resident)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('1,250.00')
+            ->assertSee('My broken fan')
+            ->assertDontSee('Private issue for another resident');
+
+        $this->get(route('profile.edit'))
+            ->assertOk()
+            ->assertSee('Assigned residence')
+            ->assertSee($assignment->bed->label);
+
+        $this->get(route('concerns.index', ['type' => 'maintenance']))
+            ->assertOk()
+            ->assertSee('New maintenance request')
+            ->assertSee('My broken fan')
+            ->assertDontSee('Private issue for another resident');
     }
 
     public function test_an_inactive_account_cannot_use_a_new_or_existing_session(): void

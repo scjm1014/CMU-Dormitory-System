@@ -9,11 +9,11 @@
         @endif
         <div class="table-responsive mt-3">
             <table class="table align-middle">
-                <thead><tr><th>Reference</th>@if ($manager)<th>Student</th>@endif<th>Dormitory</th><th>Amount</th><th>Due</th><th>Status</th></tr></thead>
+                <thead><tr><th>Bill</th>@if ($manager)<th>Student</th>@endif<th>Dormitory</th><th>Amount</th><th>Due</th><th>Status</th></tr></thead>
                 <tbody>
                 @forelse ($bills as $bill)
                     <tr>
-                        <th scope="row"><a href="{{ route('bills.show', $bill) }}">{{ $bill->reference }}</a></th>
+                        <th scope="row"><a href="{{ route('bills.show', $bill) }}">{{ $bill->description }}</a><small class="d-block text-secondary fw-normal">{{ $bill->reference }}</small></th>
                         @if ($manager)<td>{{ $bill->student->name }}</td>@endif
                         <td>{{ $bill->dormitory->name }}</td>
                         <td>PHP {{ $bill->formattedAmount() }}</td>

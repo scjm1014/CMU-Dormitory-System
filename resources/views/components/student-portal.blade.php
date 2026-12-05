@@ -1,6 +1,9 @@
 @props(['title', 'applicationWizard' => false])
 
-@php($applicantPortal = auth()->user()->role === \App\Models\User::APPLICANT)
+@php
+    $applicantPortal = auth()->user()->role === \App\Models\User::APPLICANT;
+    $portalLabel = $applicantPortal ? 'Applicant portal' : 'Resident portal';
+@endphp
 
 <div class="student-portal">
     <aside class="student-portal-sidebar">
@@ -9,7 +12,7 @@
             <img class="student-portal-logo img-fluid" src="{{ asset('images/cmu-logo.png') }}" width="4374" height="1588" alt="Central Mindanao University dashboard">
         </a>
         <p class="fw-semibold mb-0">CMU Dormitories</p>
-        <p class="student-portal-sidebar-label mb-3">{{ $applicantPortal ? 'Applicant portal' : 'Student portal' }}</p>
+        <p class="student-portal-sidebar-label mb-3">{{ $portalLabel }}</p>
         @php($concernType = request()->route('concern')?->type ?? request('type'))
         <nav class="student-portal-nav d-grid gap-1" aria-label="Student portal navigation">
             <x-student-portal-link :href="route('dashboard')" :current="request()->routeIs('dashboard')" icon="layout-dashboard">Dashboard</x-student-portal-link>
@@ -18,11 +21,11 @@
                     <x-student-portal-link :href="'#'.$anchor" :icon="$icon" data-application-link>{{ $label }}</x-student-portal-link>
                 @endforeach
                 <x-student-portal-link :href="route('applications.index')" icon="file-text">Application tracking</x-student-portal-link>
-            @else
-                <x-student-portal-link :href="route('applications.index')" :current="request()->routeIs('applications.index', 'applications.show')" icon="file-text">{{ $applicantPortal ? 'Application tracking' : 'Application' }}</x-student-portal-link>
+            @elseif ($applicantPortal)
+                <x-student-portal-link :href="route('applications.index')" :current="request()->routeIs('applications.index', 'applications.show')" icon="file-text">Application tracking</x-student-portal-link>
             @endif
             @if (auth()->user()->role === \App\Models\User::RESIDENT)
-                <x-student-portal-link :href="route('assignments.mine')" :current="request()->routeIs('assignments.mine')" icon="door-open">Room assignment</x-student-portal-link>
+                <x-student-portal-link :href="route('assignments.mine')" :current="request()->routeIs('assignments.mine')" icon="door-open">Room &amp; bed</x-student-portal-link>
             @endif
             <x-student-portal-link :href="route('bills.index')" :current="request()->routeIs('bills.*')" icon="credit-card">Billing &amp; payments</x-student-portal-link>
             @can('view-concerns')
@@ -31,6 +34,9 @@
             @endcan
             <x-student-portal-link :href="route('notifications.index')" :current="request()->routeIs('notifications.*')" icon="bell">Notifications</x-student-portal-link>
             <x-student-portal-link :href="route('announcements.index')" :current="request()->routeIs('announcements.*')" icon="megaphone">Announcements</x-student-portal-link>
+            @unless ($applicantPortal)
+                <x-student-portal-link :href="route('profile.edit')" :current="request()->routeIs('profile.*')" icon="user">My profile</x-student-portal-link>
+            @endunless
         </nav>
     </aside>
 
@@ -59,7 +65,7 @@
         </header>
 
         <main id="main-content" class="student-portal-content">
-            <p class="student-portal-eyebrow">{{ $applicantPortal ? 'Applicant portal' : 'Student portal' }} / {{ $title }}</p>
+            <p class="student-portal-eyebrow">{{ $portalLabel }} / {{ $title }}</p>
             <x-portal-feedback />
             {{ $slot }}
         </main>
