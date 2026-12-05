@@ -1,8 +1,11 @@
 <x-portal-layout title="Notifications">
     <section class="portal-panel p-4">
-        <h1 class="h2 mb-3">Notifications</h1>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h1 class="h2 mb-0">Notifications</h1>
+            <a class="btn btn-outline-success btn-sm" href="{{ route('announcements.index') }}">Announcements</a>
+        </div>
         @forelse ($notifications as $notification)
-            <form method="post" action="{{ route('notifications.open', $notification->id) }}" class="d-flex align-items-center gap-2 border-top py-2">
+            <form method="post" action="{{ route('notifications.open', $notification->id) }}" class="d-flex flex-wrap align-items-center gap-2 border-top py-3">
                 @csrf
                 <button class="btn btn-link text-start ps-0">{{ $notification->data['subject'] }}</button>
                 @if (!$notification->read_at)<x-status-badge variant="warning">Unread</x-status-badge>@endif
