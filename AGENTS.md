@@ -1,47 +1,8 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# CMU Dormitory Management System
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
-
-## Prerequisites
-
-Verify that PHP and Composer are available:
-
-```sh
-php -v
-composer -V
-```
-
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
-
-macOS:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
-
-Windows PowerShell:
-
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
-
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+- Use PHP 8.3, Laravel 13, Blade, Bootstrap 5.3, and Vite. Check installed PHP dependencies with Composer and JavaScript dependencies in package.json before using package APIs.
+- Follow sibling files and reuse existing controllers, services, and Blade components. Use named routes. Preserve existing migrations, route names, and workflows. Ask before changing dependencies.
+- Keep shared Blade markup in resources/views/components and browser assets in resources/css and resources/js. Keep PDF styles compatible with Dompdf.
+- Use Artisan generators for new Laravel classes. Pass --no-interaction for unattended commands. Use typed PHP methods, descriptive names, and braces for control structures.
+- Use PHPUnit and existing factories for tests. Run the relevant tests with php artisan test --compact. Run vendor/bin/pint --dirty --format agent after editing PHP and npm run build after editing frontend assets.
+- Read applicable .ai/rules before changes if that directory exists. Keep local secrets in the ignored .env and project notes in docs/.
